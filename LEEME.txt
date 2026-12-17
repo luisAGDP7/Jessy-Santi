@@ -1,0 +1,71 @@
+# Invitación digital — Jessy & Santi
+
+## Contenido
+- `index.html`: estructura de la invitación.
+- `styles.css`: diseño adaptable a celular y computadora.
+- `script.js`: cuenta regresiva, animaciones, galería y formulario.
+- `images/`: las cinco fotografías reales compartidas, optimizadas en JPEG.
+- `google-apps-script.js`: código para registrar confirmaciones en Google Sheets.
+
+## Datos incorporados
+- Jessy & Santi
+- Sábado 3 de abril de 2027
+- Ceremonia religiosa: 1:00 PM, Santuario del Apóstol Santiago, Coroneo.
+- Recepción: 4:00 PM, Rancho La Aurora, Amealco de Bonfil.
+- Padres y padrinos: según el boceto proporcionado.
+
+## Antes de publicar
+1. Confirma con los novios que los nombres de padres y padrinos, sedes y horarios estén escritos correctamente.
+2. Comprueba los enlaces de Google Maps y, si es posible, sustitúyelos por pines exactos de cada sede.
+3. Configura Google Sheets con `google-apps-script.js`.
+4. Copia la URL de implementación `/exec` y reemplaza `PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT` en `script.js`.
+5. Publica la carpeta completa en un servicio de hosting estático. No muevas las imágenes fuera de `images/`.
+
+## Importante
+El formulario todavía no registra respuestas hasta que se configure Apps Script y se coloque su URL en `script.js`. La invitación funciona visualmente desde el primer momento.
+
+
+## Conectar confirmaciones a Google Sheets
+1. Entra a Google Sheets y crea una hoja de cálculo en blanco.
+2. Abre Extensiones > Apps Script.
+3. Abre `google-apps-script.js` de esta carpeta, copia todo su contenido y pégalo en el editor de Apps Script.
+4. Guarda el proyecto.
+5. Pulsa Implementar > Nueva implementación.
+6. Selecciona Aplicación web.
+7. En "Ejecutar como", selecciona tu cuenta. En "Quién tiene acceso", selecciona "Cualquier persona".
+8. Pulsa Implementar y autoriza los permisos solicitados por Google.
+9. Copia la URL de la aplicación web que termina en `/exec`.
+10. En `script.js`, reemplaza `PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT` por esa URL, conservando las comillas.
+11. Guarda y vuelve a publicar/actualizar la página web.
+12. Haz una prueba con un nombre ficticio y verifica que aparezca una nueva fila en la pestaña "Respuestas".
+
+Nota: para una prueba real desde el enlace público, la página debe estar publicada por HTTPS. La opción "Cualquier persona" permite que los invitados envíen el formulario sin iniciar sesión; no compartas el enlace de edición de la hoja con los invitados.
+
+
+## Permiso limitado para Google Sheets (IMPORTANTE)
+Esta versión incluye `appsscript.json`, que solicita explícitamente el permiso
+`spreadsheets.currentonly` en lugar del permiso general `spreadsheets`.
+
+Para instalarlo:
+1. Abre TU hoja de respuestas de Google Sheets.
+2. Entra en Extensiones > Apps Script.
+3. En Configuración del proyecto (icono de engrane), activa
+   "Mostrar el archivo de manifiesto appsscript.json en el editor".
+4. Abre `appsscript.json` y reemplaza su contenido por el archivo
+   `appsscript.json` incluido en esta carpeta.
+5. Abre `Código.gs` (o el archivo .gs principal) y reemplaza su contenido
+   por el archivo actualizado `google-apps-script.js` incluido aquí.
+6. Guarda ambos archivos.
+7. En Apps Script, revisa el manifiesto: debe contener únicamente el alcance
+   `https://www.googleapis.com/auth/spreadsheets.currentonly`.
+8. Implementar > Administrar implementaciones. Edita la implementación actual,
+   elige "Nueva versión" y vuelve a implementar.
+9. Si Google vuelve a mostrar permisos, comprueba que mencione únicamente la
+   hoja de cálculo actual. Si vuelve a pedir acceso general a todas las hojas,
+   NO aceptes; detente y revisa el manifiesto.
+
+Importante:
+- El proyecto debe crearse desde Extensiones > Apps Script dentro de la hoja
+  específica de respuestas, no como proyecto independiente.
+- El script no necesita crear, abrir, compartir ni eliminar otros archivos.
+- La pestaña "Respuestas" se crea dentro de la hoja actual si no existe.
